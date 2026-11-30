@@ -1,0 +1,31 @@
+package main.java.Nov27;
+
+import java.util.*;
+
+public class Anagramcheck {
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter the s1: ");
+        String s1=sc.nextLine();
+
+        System.out.print("Enter the s2: ");
+        String s2=sc.nextLine();
+
+        char[] a=s1.toLowerCase().toCharArray();
+        char[] b=s2.toLowerCase().toCharArray();
+
+        Arrays.sort(a);
+        Arrays.sort(b);
+
+        if(Arrays.equals(a, b))
+        {
+            System.out.print("It is Anagram");
+        }
+        else
+        {
+            System.out.print("Not a Anagram");
+        }
+
+    }
+}
