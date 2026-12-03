@@ -1,0 +1,51 @@
+Heap memory is used to store objects created using the new keyword.
+
+Objects are created in Heap memory, and they remain there until they become eligible for garbage collection.
+
+Heap memory stores:
+- Objects.
+- Instance variables (object fields).
+- Arrays.
+Example:
+class Student {
+
+    int id = 101;
+    String name = "Varun";
+
+    public static void main(String[] args) {
+
+        Student s1 = new Student();
+
+        System.out.println(s1.id);
+        System.out.println(s1.name);
+    }
+}
+
+
+Let's understand the memory allocation.
+Student s1 = new Student();
+
+
+This statement involves two memory areas.
+1. s1 is a local reference variable, stored in the Stack frame of main().
+2. new Student() creates a Student object in Heap memory.
+Memory visualization
+STACK
+
+s1
+
+Reference to Student object
+
+
+HEAP
+
+Student Object
+
+id = 101
+
+name = "Varun"
+
+
+
+The reference variable points to the object stored in Heap memory.
+Important: s1 is not the actual object. It is a reference that allows us to access the object.
