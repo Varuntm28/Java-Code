@@ -1,0 +1,58 @@
+4. One More Important Example
+Consider this code:
+class Employee {
+
+    int id = 101;
+
+    public static void main(String[] args) {
+
+        int age = 25;
+
+        Employee e1 = new Employee();
+
+        Employee e2 = e1;
+
+    }
+}
+
+
+What happens in memory?
+Stack and Heap representation
+Stack Memory – main()
+age
+
+25
+
+
+e1
+Reference A
+
+e2
+Reference A
+
+
+Both references point to the same object
+Heap Memory
+Employee Object
+
+id = 101
+
+
+Notice this statement:
+Employee e2 = e1;
+
+
+It does NOT create a new object.
+
+Instead, e2 gets a copy of the reference stored in e1.
+
+Therefore, both e1 and e2 point to the same Employee object.
+
+If you execute:
+e2.id = 200;
+
+System.out.println(e1.id);
+
+
+Output:
+200
