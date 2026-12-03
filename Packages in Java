@@ -1,0 +1,49 @@
+A package is a group of related classes, interfaces, and sub-packages.
+
+Think of a package as a folder on your computer.
+
+For example, imagine you are developing a banking application.
+Bank
+
+Account.java
+
+Customer.java
+
+Transaction.java
+
+
+
+All three classes are related to banking. So, we can keep them inside one package called bank.
+How do we create a package?
+We use the package keyword.
+package bank;
+
+public class Account {
+
+    public void display() {
+        System.out.println("Bank Account");
+    }
+}
+
+
+Let's understand each line:
+- package bank; – declares that this class belongs to the bank package.
+- public class Account – creates a class called Account.
+- display() – a method inside the class.
+Important: The package declaration must be the first statement in the Java source file, before imports and the class declaration.
+
+2. Why do we use Packages?
+Packages are mainly used for three reasons:
+1. Organization: Keep related classes together.
+2. Avoid naming conflicts: Two packages can contain classes with the same name.
+3. Access control: Packages work together with access modifiers such as default and protected.
+For example:
+com.company.employee
+    Employee.java
+    Manager.java
+
+com.company.department
+    Department.java
+    Team.java
+
+This makes a large Java application easier to manage.
