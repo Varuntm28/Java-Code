@@ -1,0 +1,161 @@
+An import statement allows us to use a class or interface from another package using its simple name.
+
+Java already provides many built-in packages.
+
+For example:
+Package	Some classes
+java.util	Scanner, ArrayList, HashMap
+java.io	File, FileReader, BufferedReader
+java.time	LocalDate, LocalTime
+java.lang	String, System, Math
+
+Suppose you want to use the Scanner class.
+
+First, let's see how to use it without importing.
+Without import
+public class Main {
+
+    public static void main(String[] args) {
+
+        java.util.Scanner sc =
+                new java.util.Scanner(System.in);
+
+        System.out.println("Enter your age:");
+
+        int age = sc.nextInt();
+
+        System.out.println("Age: " + age);
+    }
+}
+
+
+Notice this line:
+java.util.Scanner sc =
+        new java.util.Scanner(System.in);
+
+
+We are writing the complete package and class name every time.
+
+This is called using the fully qualified class name.
+With import
+Instead, we can write:
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter your age:");
+
+        int age = sc.nextInt();
+
+        System.out.println("Age: " + age);
+    }
+}
+
+
+Now look at the first line:
+import java.util.Scanner;
+
+
+This tells Java that we want to use the Scanner class from the java.util package.
+
+So we can simply write:
+Scanner sc = new Scanner(System.in);
+
+
+That's the purpose of importing!
+
+
+4. Different ways to import classes
+There are two common ways.
+
+Method 1: Import a particular class
+import java.util.Scanner;
+import java.util.ArrayList;
+import java.util.HashMap;
+
+
+Here, we import only the classes we need.
+
+Method 2: Import all accessible types in a package
+import java.util.*;
+
+
+Here, * is called a wildcard.
+
+It allows you to refer to accessible types in java.util by their simple names.
+
+For example, you can use:
+Scanner sc = new Scanner(System.in);
+
+ArrayList<Integer> numbers = new ArrayList<>();
+
+
+Remember: * does not import sub-packages.
+5. How do Packages and Imports work together?
+Now let's create our own package and use it in another class.
+
+Imagine you have two Java files.
+
+File 1: Account.java
+package bank;
+
+public class Account {
+
+    public void display() {
+        System.out.println("Account details");
+    }
+}
+
+
+This class belongs to the bank package.
+
+File 2: Main.java
+import bank.Account;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Account a1 = new Account();
+
+        a1.display();
+    }
+}
+
+
+Output:
+Account details
+
+
+How does the program work?
+Step 1: Create Account class
+
+Account.java belongs to the bank package.
+
+
+Step 2: Import the class
+
+import bank.Account;
+
+
+Step 3: Create an object
+
+Account a1 = new Account();
+
+
+Step 4: Call the method
+
+a1.display();
+
+
+One important point: Account must be accessible from Main. Here, it is public, so it can be used from another package.
+6. Difference between Package and Import
+Package	Import
+Organizes related classes.	Makes classes from other packages convenient to use.
+Uses package keyword.	Uses import keyword.
+Example: package bank;	Example: import java.util.Scanner;
+Declares where a class belongs.	Specifies which external class you want to refer to.
