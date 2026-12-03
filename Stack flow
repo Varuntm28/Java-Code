@@ -1,0 +1,70 @@
+Stack memory is used to manage method execution.
+
+Whenever a method is called, Java creates a Stack Frame for that method.
+
+A stack frame contains:
+- Local variables.
+- Method parameters.
+- Object reference variables.
+- Intermediate calculation results.
+When a method finishes execution, its stack frame is removed automatically.
+
+Example:
+public class Example {
+
+    public static void main(String[] args) {
+
+        int a = 10;
+        int b = 20;
+
+        int result = add(a, b);
+
+        System.out.println(result);
+    }
+
+    static int add(int x, int y) {
+        int sum = x + y;
+        return sum;
+    }
+}
+
+
+Let's understand what happens.
+
+Step 1: JVM starts executing the main() method.
+
+A stack frame is created for main().
+Stack Memory
+main() Stack Frame
+
+a = 10
+
+b = 20
+
+result (initially not assigned)
+
+
+Step 2: The main() method calls add(a, b).
+
+A new stack frame is created for add().
+Stack Memory
+add() Stack Frame
+
+x = 10
+
+y = 20
+
+sum = 30
+
+main() Stack Frame
+
+a = 10
+
+b = 20
+
+Both methods have separate stack frames. The currently executing method is on top.
+Step 3: The add() method returns 30.
+- The add() stack frame is removed.
+- The returned value is assigned to result in main().
+- Finally, main() completes and its stack frame is removed.
+This is how Stack memory works.
