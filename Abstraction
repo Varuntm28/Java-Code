@@ -1,0 +1,99 @@
+Abstract Class vs Interface in Java
+
+First, remember these two meanings:
+- Abstract class = Common things shared by related classes.
+- Interface = Rules or abilities that different classes agree to follow.
+1. Abstract class – Think about a family
+Imagine you have three animals:
+- Dog
+- Cat
+- Lion
+All three animals have some common things:
+- Age
+- Eat
+- Sleep
+But their sounds are different.
+
+So, we create one common parent class called Animal.
+abstract class Animal {
+
+    int age = 5;
+
+    void eat() {
+        System.out.println("Eating food");
+    }
+
+    abstract void sound();
+}
+
+class Dog extends Animal {
+
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+class Cat extends Animal {
+
+    void sound() {
+        System.out.println("Cat meows");
+    }
+}
+
+
+What is happening?
+- Animal provides common things.
+- Dog gets the common eat() method.
+- Cat also gets the common eat() method.
+- Dog and Cat provide their own sound() implementation.
+So, instead of writing the same eat() method in every class, we write it once in the abstract class.
+
+This is why we use an abstract class: to share common code.
+
+2. Interface – Think about a mobile charger
+Imagine you have different mobile phones:
+- Samsung
+- OnePlus
+- Vivo
+All these phones can support charging.
+
+We can define a common rule:
+
+"Every phone that implements this charging interface must provide a charging operation."
+
+
+interface Charger {
+
+    void charge();
+}
+
+class Samsung implements Charger {
+
+    public void charge() {
+        System.out.println("Samsung charging");
+    }
+}
+
+class OnePlus implements Charger {
+
+    public void charge() {
+        System.out.println("OnePlus charging");
+    }
+}
+
+class Vivo implements Charger {
+
+    public void charge() {
+        System.out.println("Vivo charging");
+    }
+}
+
+
+What is happening?
+- Charger defines a rule.
+- Samsung follows that rule.
+- OnePlus follows that rule.
+- Vivo follows that rule.
+Each company provides its own implementation.
+
+This is why we use an interface: to make different classes follow a common rule.
