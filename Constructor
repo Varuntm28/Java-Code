@@ -1,0 +1,260 @@
+We use constructors to initialize an object when it is created.
+
+Let's understand why this is necessary.
+1. What is a constructor?
+A constructor is a special member of a class that executes automatically when we create an object.
+
+Its main purpose is to initialize the object's data.
+
+A constructor has two important characteristics:
+1. Its name must be exactly the same as the class name.
+2. It does not have a return type, not even void.
+Example:
+class Student {
+
+    Student() {
+        System.out.println("Student object created");
+    }
+}
+
+
+Here:
+- Student is the class name.
+- Student() is the constructor.
+- It executes when we create a Student object.
+2. Why do we need a constructor?
+Imagine you are creating a Student class.
+
+Every student has:
+- ID
+- Name
+- Age
+Without a constructor, we can write:
+class Student {
+
+    int id;
+    String name;
+    int age;
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Student s1 = new Student();
+
+        s1.id = 101;
+        s1.name = "Arun";
+        s1.age = 22;
+
+        System.out.println(s1.id);
+        System.out.println(s1.name);
+        System.out.println(s1.age);
+    }
+}
+
+
+This works perfectly.
+
+But imagine creating 100 student objects.
+
+For every object, we need to assign ID, name and age separately.
+
+That can become repetitive.
+
+A constructor helps us initialize all these values during object creation itself.
+3. Using a constructor
+Let's improve the previous program.
+class Student {
+
+    int id;
+    String name;
+    int age;
+
+    Student(int i, String n, int a) {
+
+        id = i;
+        name = n;
+        age = a;
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Student s1 = new Student(101, "Arun", 22);
+
+        Student s2 = new Student(102, "Kumar", 23);
+
+        System.out.println(s1.id);
+        System.out.println(s1.name);
+        System.out.println(s1.age);
+
+        System.out.println(s2.id);
+        System.out.println(s2.name);
+        System.out.println(s2.age);
+    }
+}
+
+
+Output:
+101
+Arun
+22
+102
+Kumar
+23
+
+
+Look at this statement:
+Student s1 = new Student(101, "Arun", 22);
+
+
+What happens here?
+Object creation and initialization
+1. new Student()
+   
+   Java creates a new Student object.
+2. (101, "Arun", 22)
+   
+   The values are passed as constructor arguments.
+3. Constructor executes
+   
+   The constructor assigns the values to instance variables.
+4. Object initialized
+   
+   The object now contains ID 101, name Arun and age 22.
+
+4. Why do we use this in constructors?
+You might have already seen this in getters and setters.
+
+Let's understand it here.
+class Student {
+
+    int id;
+    String name;
+
+    Student(int id, String name) {
+
+        this.id = id;
+        this.name = name;
+    }
+}
+
+
+Why are we using this?
+
+Because the parameter names and instance variable names are the same.
+
+For example:
+this.id = id;
+
+
+- this.id → Instance variable belonging to the current object.
+- id → Constructor parameter.
+In simple words:
+
+this refers to the current object.
+5. Types of constructors
+Java mainly has two commonly taught categories:
+A. Default constructor
+If you don't write any constructor, Java automatically provides a default constructor.
+
+Example:
+class Student {
+
+    int id;
+    String name;
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Student s1 = new Student();
+
+        System.out.println(s1.id);
+        System.out.println(s1.name);
+    }
+}
+
+
+Output:
+0
+null
+
+
+Why?
+
+Java provides default values to instance variables:
+Data type	Default value
+int	0
+double	0.0
+boolean	false
+String	null
+
+Important distinction: The compiler provides a default constructor only when you don't declare any constructor yourself.
+B. Parameterized constructor
+A constructor that accepts parameters is called a parameterized constructor.
+
+Example:
+class Student {
+
+    int id;
+    String name;
+
+    Student(int id, String name) {
+
+        this.id = id;
+        this.name = name;
+    }
+}
+
+
+Here, we pass values while creating an object.
+Student s1 = new Student(101, "Arun");
+Student s2 = new Student(102, "Kumar");
+
+
+Each object gets its own values.
+6. Constructor vs Method
+This is a very common interview question.
+Constructor	Method
+Initializes an object	Performs an operation
+Name must match class name	Can have any valid name
+No return type	Can have a return type
+Executes automatically during object creation	Must generally be called explicitly
+Cannot be overridden	Can be overridden
+
+Example:
+class Student {
+
+    Student() {
+        System.out.println("Constructor executed");
+    }
+
+    void study() {
+        System.out.println("Student is studying");
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Student s1 = new Student();
+
+        s1.study();
+    }
+}
+
+
+Output:
+Constructor executed
+Student is studying
+
+
+Notice the difference:
+- Student() executes automatically when we create the object.
+- study() executes only when we call it.
