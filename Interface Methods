@@ -1,0 +1,250 @@
+In Java, an interface can contain four types of methods:
+1. Abstract methods
+2. Default methods
+3. Static methods
+4. Private methods
+You already know that an interface is used to achieve abstraction and that a class implements an interface using the implements keyword.
+
+Now let's understand the default, static, and private methods with simple examples.
+1. Default methods in an interface
+A default method is a method inside an interface that has a method body (implementation).
+
+Normally, interface methods are abstract, meaning they don't have a body. But default methods allow us to provide an implementation directly inside the interface.
+
+Syntax:
+interface Vehicle {
+
+    default void start() {
+        System.out.println("Vehicle is starting");
+    }
+}
+
+
+Notice the default keyword.
+
+How to use it in a class:
+interface Vehicle {
+
+    default void start() {
+        System.out.println("Vehicle is starting");
+    }
+}
+
+class Car implements Vehicle {
+
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Car c = new Car();
+        c.start();
+    }
+}
+
+
+Output:
+Vehicle is starting
+
+
+How does this work?
+1. We created an interface called Vehicle.
+2. We created a default method called start().
+3. The Car class implements the Vehicle interface.
+4. We created a Car object.
+5. We called c.start().
+Even though we didn't write the start() method inside the Car class, Car can use it because it inherits the default implementation from the interface.
+
+Can we override a default method?
+
+Yes!
+interface Vehicle {
+
+    default void start() {
+        System.out.println("Vehicle is starting");
+    }
+}
+
+class Car implements Vehicle {
+
+    @Override
+    public void start() {
+        System.out.println("Car is starting");
+    }
+}
+
+
+Output:
+Car is starting
+
+
+Here, Car provides its own implementation instead of using the default implementation.
+
+Why do we need default methods?
+
+Imagine an interface already has 10 classes implementing it. Later, you want to add a new method.
+
+If you add a new abstract method, all 10 classes must implement it.
+
+Instead, you can add a default method with an implementation. Existing classes can use it without changing their code.
+
+2. Static methods in an interface
+A static method belongs to the interface itself, not to the object of the implementing class.
+
+Syntax:
+interface Vehicle {
+
+    static void display() {
+        System.out.println("Vehicle information");
+    }
+}
+
+
+Let's see how to call it.
+interface Vehicle {
+
+    static void display() {
+        System.out.println("Vehicle information");
+    }
+}
+
+class Car implements Vehicle {
+
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Vehicle.display();
+
+    }
+}
+
+
+Output:
+Vehicle information
+
+
+Important point: Why Vehicle.display()?
+Because display() is a static method.
+
+We call it using the interface name:
+Vehicle.display();
+
+
+We don't need to create an object.
+
+Can we call it using a Car object?
+Car c = new Car();
+c.display(); // Compilation error
+
+
+No. Interface static methods are not inherited by implementing classes.
+Can we override static methods?
+No. Static methods in interfaces cannot be overridden by implementing classes.
+
+For example:
+interface Vehicle {
+
+    static void display() {
+        System.out.println("Vehicle");
+    }
+}
+
+class Car implements Vehicle {
+
+    static void display() {
+        System.out.println("Car");
+    }
+}
+
+
+This is not overriding. The Car class is simply declaring its own separate static method.
+
+3. Private methods in an interface
+A private method is a method that can be accessed only inside the interface itself.
+
+It was introduced in Java 9.
+
+Why do we need it?
+
+Imagine you have two default methods that perform some common operation.
+
+Instead of writing the same code repeatedly, you can create a private method and reuse it.
+
+Example:
+interface Vehicle {
+
+    private void message() {
+        System.out.println("Welcome to Vehicle");
+    }
+
+    default void start() {
+        message();
+        System.out.println("Vehicle is starting");
+    }
+
+    default void stop() {
+        message();
+        System.out.println("Vehicle is stopping");
+    }
+}
+
+class Car implements Vehicle {
+
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Car c = new Car();
+
+        c.start();
+        c.stop();
+    }
+}
+
+
+Output:
+Welcome to Vehicle
+Vehicle is starting
+Welcome to Vehicle
+Vehicle is stopping
+
+
+Understand the execution
+Vehicle Interface
+
+Contains three methods
+
+start()
+Default
+
+
+stop()
+Default
+
+
+
+
+message()
+Private
+Shared implementation used internally by both methods
+
+
+Here:
+- start() can access message().
+- stop() can access message().
+- The Car class cannot directly access message().
+For example:
+Car c = new Car();
+
+c.message(); // Compilation error
+
+
+Because message() is private.
+
+Important: Private interface methods cannot be abstract. They must have a method body.
