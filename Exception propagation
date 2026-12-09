@@ -1,0 +1,103 @@
+Exception propagation is very useful in real-time applications because one method can detect an error, and another method can handle it in a suitable place.
+
+Let's understand this with a real-world example: Banking Application.
+1. Real-time example: Banking application
+Imagine you are developing a banking application. A customer tries to withdraw ₹10,000, but their account has only ₹5,000.
+
+Your application might have these methods:
+- main() – starts the application.
+- withdrawMoney() – processes the withdrawal.
+- checkBalance() – checks the available balance.
+- validateWithdrawal() – validates the withdrawal amount.
+Complete Java example
+class Bank {
+
+    static void validateWithdrawal() {
+
+        int balance = 5000;
+        int amount = 10000;
+
+        if (amount > balance) {
+            throw new RuntimeException("Insufficient balance!");
+        }
+
+        System.out.println("Withdrawal successful");
+    }
+
+    static void checkBalance() {
+        validateWithdrawal();
+    }
+
+    static void withdrawMoney() {
+        checkBalance();
+    }
+
+    public static void main(String[] args) {
+
+        try {
+            withdrawMoney();
+        }
+        catch (RuntimeException e) {
+            System.out.println("Transaction failed: " + e.getMessage());
+        }
+
+        System.out.println("Application is still running");
+    }
+}
+
+
+Output:
+Transaction failed: Insufficient balance!
+Application is still running
+
+
+2. How does propagation work here?
+main()
+
+Calls withdrawMoney()
+
+withdrawMoney()
+
+Calls checkBalance()
+
+checkBalance()
+
+Calls validateWithdrawal()
+
+validateWithdrawal()
+
+Insufficient balance exception occurs.
+
+main() catch block
+
+Handles the exception and displays an error message.
+
+
+Notice something important:
+- validateWithdrawal() doesn't handle the exception.
+- checkBalance() doesn't handle the exception.
+- withdrawMoney() doesn't handle the exception.
+- main() handles the exception.
+This is exception propagation.
+3. Where is this useful in real-time projects?
+Application	Example
+Banking	Insufficient balance
+Library Management	Book not available
+E-commerce	Product out of stock
+Login system	Invalid credentials
+File management	File not found
+Database application	Database connection failure
+
+4. Why not handle exceptions in every method?
+Imagine 50 methods in your application.
+
+If every method contains multiple try-catch blocks, your code becomes difficult to maintain.
+
+Instead, you can let exceptions propagate and handle them at an appropriate level.
+
+Important: Not every exception should be handled in main(). In real projects, exceptions are often handled at the service layer, controller layer, or a centralized exception handler, depending on the application design.
+Remember this
+- throw – creates and throws an exception.
+- throws – declares that a method may pass a checked exception to its caller.
+- Exception propagation – passes an unhandled exception backward through calling methods.
+- catch – handles the exception.
