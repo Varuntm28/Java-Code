@@ -1,0 +1,212 @@
+A PriorityQueue is a special type of Queue in Java where elements are processed based on their priority rather than their insertion order.
+
+In a normal Queue:
+- First In, First Out (FIFO).
+- The element inserted first is removed first.
+In a PriorityQueue:
+- Elements are processed according to their priority.
+- The element with the highest priority (or lowest value, depending on configuration) is removed first.
+Real-world example: Hospital emergency room
+Imagine a hospital with three patients:
+Patient	Priority
+Patient A	3
+Patient B	1
+Patient C	2
+
+Suppose a smaller number means a more urgent case.
+Patients entering the queue
+Patient A
+3
+Priority
+Patient B
+1
+Priority
+Patient C
+2
+Priority
+
+
+Processing order
+1. Patient B – Priority 1
+2. Patient C – Priority 2
+3. Patient A – Priority 3
+Lowest priority number is processed first.
+
+Even though Patient A arrived first, Patient B gets processed first because B has higher priority.
+
+This is the main idea behind PriorityQueue.
+
+
+PriorityQueue:
+PriorityQueue<Integer> pq = new PriorityQueue<>();
+
+pq.offer(50);
+pq.offer(10);
+pq.offer(30);
+
+System.out.println(pq.poll());
+
+
+Output:
+10
+
+
+Why?
+
+Because Java's default PriorityQueue uses natural ordering, which means ascending order for integers.
+
+The smallest element gets the highest priority.
+Operation	Normal Queue	PriorityQueue
+Insertion	FIFO position	Based on priority
+Removal	First inserted	Highest-priority element
+Ordering	Insertion order	Priority order
+Main purpose	Sequential processing	Priority-based processing
+
+
+. How to create a PriorityQueue?
+First, import:
+import java.util.PriorityQueue;
+
+
+Create an object:
+PriorityQueue<Integer> pq = new PriorityQueue<>();
+
+
+Here:
+- PriorityQueue – Java collection class.
+- Integer – Type of elements.
+- pq – Reference variable.
+- new PriorityQueue<>() – Creates a PriorityQueue object.
+PriorityQueue implements the Queue interface.
+Queue (Interface)
+
+PriorityQueue (Class)
+
+PriorityQueue is an implementation of the Queue interface.
+
+4. Important PriorityQueue methods
+Method	Purpose
+add()	Inserts an element
+offer()	Inserts an element
+peek()	Returns the highest-priority element without removing it
+poll()	Returns and removes the highest-priority element
+remove()	Removes an element (or the head if no argument)
+size()	Returns the number of elements
+isEmpty()	Checks whether the queue is empty
+contains()	Checks whether an element exists
+clear()	Removes all elements
+
+Let's understand the most important methods.
+A. offer() – Insert elements
+pq.offer(50);
+pq.offer(10);
+pq.offer(30);
+
+
+Elements are inserted into the PriorityQueue.
+B. peek() – View the highest-priority element
+System.out.println(pq.peek());
+
+
+Output:
+10
+
+
+It returns the smallest element but does not remove it.
+C. poll() – Remove the highest-priority element
+System.out.println(pq.poll());
+
+
+Output:
+10
+
+
+Now 10 is removed.
+
+The next element at the head is 30.
+D. size()
+System.out.println(pq.size());
+
+
+Returns the number of elements currently present.
+
+5. Complete Java program
+Let's combine everything.
+
+import java.util.PriorityQueue;
+
+public class PriorityQueueCode {
+
+    public static void main(String[] args) {
+
+        PriorityQueue<Integer> pq = new PriorityQueue<>();
+
+        // Adding elements
+        pq.offer(50);
+        pq.offer(10);
+        pq.offer(30);
+        pq.offer(20);
+
+        // Display highest priority
+        System.out.println("Head: " + pq.peek());
+
+        // Removing elements
+        System.out.println("Removed: " + pq.poll());
+
+        System.out.println("Next Head: " + pq.peek());
+
+        // Size
+        System.out.println("Size: " + pq.size());
+
+        // Processing all elements
+        while (!pq.isEmpty()) {
+
+            System.out.println(pq.poll());
+
+        }
+    }
+}
+
+
+
+Output:
+Head: 10
+Removed: 10
+Next Head: 20
+Size: 3
+20
+30
+50
+
+
+Notice that we use:
+while (!pq.isEmpty()) {
+    System.out.println(pq.poll());
+}
+
+
+Why?
+
+Because poll() removes the highest-priority element each time.
+
+This way, we process all elements according to their priority.
+
+6. How does PriorityQueue work internally?
+This is one of the most important concepts.
+
+Java PriorityQueue internally uses a Binary Heap, specifically a Min-Heap by default.
+
+First, understand what a Binary Heap is.
+
+A Binary Heap is a complete binary tree that follows a specific ordering rule.
+Min-Heap
+In a Min-Heap:
+- The parent must be smaller than or equal to its children.
+- The smallest element stays at the root.
+- The root is always the highest-priority element.
+Suppose we insert:
+pq.offer(40);
+pq.offer(20);
+pq.offer(50);
+pq.offer(10);
+pq.offer(30);
